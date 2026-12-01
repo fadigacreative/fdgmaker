@@ -60,9 +60,18 @@ async function page(req, env, url) {
   let p = url.pathname;
   if (!p.endsWith("/")) return Response.redirect(B + p + "/" + url.search, 301);
   const r = R.routes[p];
-  const res = await env.ASSETS.fetch(new Request(new URL("/", url), req));
+  const l0 = r ? r[0] : "pt";
+  const asset = (path) => env.ASSETS.fetch(new Request(new URL(path, url), { method: "GET" }));
+  /* shell no idioma da rota: o HTML bruto já chega traduzido para robôs que não executam JS */
+  let res = await asset(l0 === "pt" ? "/" : "/_ssr/shell/" + l0 + ".html");
+  if (!res.ok) res = await asset("/");
   if (!r) return new Response(res.body, { status: 404, headers: res.headers });
   const [l, v, t, d, g] = r, alts = R.groups[g] || {};
+  /* conteúdo estático da página: descrição do modelo ou índice do catálogo */
+  const isItem = v.startsWith("m-"), view = isItem ? "gerador" : (v || "inicio");
+  const fragName = isItem ? v.slice(2) : (view === "inicio" || view === "modelos") ? "_modelo" : view === "ferramentas" ? "_ferramenta" : "";
+  let frag = "";
+  if (fragName && /^[a-z0-9_-]+$/.test(fragName)) { const fr = await asset("/_ssr/" + l + "/" + fragName + ".html"); if (fr.ok) frag = await fr.text(); }
   const links = Object.entries(alts).map(([k, u]) => `<link rel="alternate" hreflang="${R.href[k]}" href="${B}${u}">`).join("") +
     (alts.en ? `<link rel="alternate" hreflang="x-default" href="${B}${alts.en}">` : "");
   const paths = {}; for (const [k, u] of Object.entries(alts)) paths[k] = u;
@@ -76,6 +85,7 @@ async function page(req, env, url) {
     .on('meta[property="og:description"]', { element(e) { e.setAttribute("content", d); } })
     .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", B + p); } })
     .on('link[rel="canonical"]', { element(e) { e.setAttribute("href", B + p); } })
+    .on("section[data-view]", { element(e) { const sv = e.getAttribute("data-view"); if (sv === view) { e.removeAttribute("hidden"); if (frag) e.append(frag, { html: true }); } else e.setAttribute("hidden", ""); } })
     .transform(res);
   const h = new Headers(out.headers); h.set("content-language", R.href[l]); h.set("cache-control", "public, max-age=300");
   return new Response(out.body, { status: 200, headers: h });
