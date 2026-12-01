@@ -12,12 +12,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STL vs 3MF: what&#x27;s the difference and which to download · FDG Maker</title>
-<meta name="description" content="The difference between the STL and 3MF formats, when each is better and how to open multi-color files in your slicer.">
+<title>STL, 3MF and slicing: from file to printer · FDG Maker</title>
+<meta name="description" content="The difference between STL and 3MF, what the slicer does and what to check in the preview before sending a part to the printer.">
 <meta name="theme-color" content="#11161C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fdgmaker.com/en/blog/stl-vs-3mf/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/stl-vs-3mf/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/stl-vs-3mf/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/en/blog/stl-vs-3mf/"><meta property="og:title" content="STL vs 3MF: what&#x27;s the difference and which to download · FDG Maker"><meta property="og:description" content="The difference between the STL and 3MF formats, when each is better and how to open multi-color files in your slicer."><meta property="og:image" content="https://fdgmaker.com/blog-img/stl-3mf.webp">
+<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/en/blog/stl-vs-3mf/"><meta property="og:title" content="STL, 3MF and slicing: from file to printer · FDG Maker"><meta property="og:description" content="The difference between STL and 3MF, what the slicer does and what to check in the preview before sending a part to the printer."><meta property="og:image" content="https://fdgmaker.com/blog-img/stl-3mf.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>:root{
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
 .cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
 .cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "STL vs 3MF: what's the difference and which to download", "description": "The difference between the STL and 3MF formats, when each is better and how to open multi-color files in your slicer.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://fdgmaker.com/en/blog/stl-vs-3mf/", "image": "https://fdgmaker.com/blog-img/stl-3mf.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "STL, 3MF and slicing: from file to printer", "description": "The difference between STL and 3MF, what the slicer does and what to check in the preview before sending a part to the printer.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://fdgmaker.com/en/blog/stl-vs-3mf/", "image": "https://fdgmaker.com/blog-img/stl-3mf.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
 <meta name="google-adsense-account" content="ca-pub-3513762975910194">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
 </head>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <header><div class="wrap"><a class="logo" href="/en/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
 <nav><a href="/en/">Home</a><a href="/en/models/">Models</a><a href="/en/blog/" aria-current="page">Blog</a></nav></div></header>
 <main><div class="wrap">
-<article><p class="eyebrow"><a href="/en/blog/">Blog</a> · <span class="tag">Files</span></p><h1>STL vs 3MF: what&#x27;s the difference and which to download</h1><p class="lead">The difference between the STL and 3MF formats, when each is better and how to open multi-color files in your slicer.</p><p class="meta">Published December 1, 2026 · FDG Maker</p><img class="cover" src="/blog-img/stl-3mf.webp" width="1200" height="675" alt="" fetchpriority="high">
+<article><p class="eyebrow"><a href="/en/blog/">Blog</a> · <span class="tag">Files</span></p><h1>STL, 3MF and slicing: from file to printer</h1><p class="lead">The difference between STL and 3MF, what the slicer does and what to check in the preview before sending a part to the printer.</p><p class="meta">Published December 1, 2026 · FDG Maker</p><img class="cover" src="/blog-img/stl-3mf.webp" width="1200" height="675" alt="" fetchpriority="high">
 <p>Almost every generator and model library offers STL, and more and more also offer 3MF. Both describe the shape of a part, but 3MF carries much more information.</p>
 <h2>STL: just the mesh</h2>
 <p>STL dates back to the 1980s. It describes a part&#x27;s surface as a list of triangles and nothing else: no color, no units, no material and no positions for multiple parts. That is why it is universal. Every slicer, CAD program and viewer opens STL.</p>
@@ -81,6 +81,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <p>Because it is compressed, a 3MF is usually smaller than the equivalent STL. A highly detailed model like a <a href="/en/lithophane/">lithophane</a> can be tens of megabytes as STL and much less as 3MF.</p>
 <h2>My slicer opened the part at the wrong size</h2>
 <p>That happens with STL, because the format stores no units. If the part shows up 25 times smaller, the software read millimeters as inches. 3MF carries the units, so the problem doesn&#x27;t occur. FDG Maker files are always generated in millimeters.</p>
+<h2>Before you send it to the printer</h2>
+<p>The slicer turns geometry into instructions for your printer. Before printing:</p>
+<ul><li>Place the part and check it fits in the machine&#x27;s build volume.</li><li>Decide whether it needs supports. See <a href="/en/blog/supports-and-orientation-3d-printing/">supports and orientation</a>.</li><li>Slice and scroll through the preview layer by layer, looking for overhangs, missing walls or odd paths.</li><li>Check the material and time estimates.</li></ul>
+<p>Don&#x27;t run ready-made G-code of unknown origin without confirming it was made for your printer. And keep the editable project (3MF) for future changes.</p>
 <h2>Fixing a broken file</h2>
 <p>If an STL from somewhere else throws errors in your slicer, the site&#x27;s <a href="/en/repair-and-optimize-stl/">STL repair</a> tool fixes the mesh right in your browser, without uploading the file to a server.</p>
 <aside class="cta"><h2>Make your own</h2><p>FDG Maker generators are free, need no sign-up, and the file is created in your browser.</p><ul><li><a href="/en/lithophane/">Lithophane</a></li><li><a href="/en/repair-and-optimize-stl/">Stl repair</a></li></ul></aside></article><a class="back" href="/en/blog/">← All guides</a>

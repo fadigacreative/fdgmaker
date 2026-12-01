@@ -12,12 +12,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STL ou 3MF: qual a diferença e qual baixar · FDG Maker</title>
-<meta name="description" content="Entenda a diferença entre os formatos STL e 3MF, quando cada um é melhor e como abrir arquivos multicor no fatiador.">
+<title>STL, 3MF e fatiamento: do arquivo à impressora · FDG Maker</title>
+<meta name="description" content="A diferença entre STL e 3MF, o papel do fatiador e o que conferir na prévia antes de mandar a peça para a impressora.">
 <meta name="theme-color" content="#11161C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/stl-vs-3mf/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/stl-vs-3mf/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/"><meta property="og:title" content="STL ou 3MF: qual a diferença e qual baixar · FDG Maker"><meta property="og:description" content="Entenda a diferença entre os formatos STL e 3MF, quando cada um é melhor e como abrir arquivos multicor no fatiador."><meta property="og:image" content="https://fdgmaker.com/blog-img/stl-3mf.webp">
+<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/"><meta property="og:title" content="STL, 3MF e fatiamento: do arquivo à impressora · FDG Maker"><meta property="og:description" content="A diferença entre STL e 3MF, o papel do fatiador e o que conferir na prévia antes de mandar a peça para a impressora."><meta property="og:image" content="https://fdgmaker.com/blog-img/stl-3mf.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>:root{
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
 .cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
 .cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "STL ou 3MF: qual a diferença e qual baixar", "description": "Entenda a diferença entre os formatos STL e 3MF, quando cada um é melhor e como abrir arquivos multicor no fatiador.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "pt-BR", "mainEntityOfPage": "https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/", "image": "https://fdgmaker.com/blog-img/stl-3mf.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "STL, 3MF e fatiamento: do arquivo à impressora", "description": "A diferença entre STL e 3MF, o papel do fatiador e o que conferir na prévia antes de mandar a peça para a impressora.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "pt-BR", "mainEntityOfPage": "https://fdgmaker.com/pt-br/blog/stl-ou-3mf-qual-a-diferenca/", "image": "https://fdgmaker.com/blog-img/stl-3mf.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
 <meta name="google-adsense-account" content="ca-pub-3513762975910194">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
 </head>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <header><div class="wrap"><a class="logo" href="/pt-br/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
 <nav><a href="/pt-br/">Início</a><a href="/pt-br/modelos/">Modelos</a><a href="/pt-br/blog/" aria-current="page">Blog</a></nav></div></header>
 <main><div class="wrap">
-<article><p class="eyebrow"><a href="/pt-br/blog/">Blog</a> · <span class="tag">Arquivos</span></p><h1>STL ou 3MF: qual a diferença e qual baixar</h1><p class="lead">Entenda a diferença entre os formatos STL e 3MF, quando cada um é melhor e como abrir arquivos multicor no fatiador.</p><p class="meta">Publicado em 1 de dezembro de 2026 · FDG Maker</p><img class="cover" src="/blog-img/stl-3mf.webp" width="1200" height="675" alt="" fetchpriority="high">
+<article><p class="eyebrow"><a href="/pt-br/blog/">Blog</a> · <span class="tag">Arquivos</span></p><h1>STL, 3MF e fatiamento: do arquivo à impressora</h1><p class="lead">A diferença entre STL e 3MF, o papel do fatiador e o que conferir na prévia antes de mandar a peça para a impressora.</p><p class="meta">Publicado em 1 de dezembro de 2026 · FDG Maker</p><img class="cover" src="/blog-img/stl-3mf.webp" width="1200" height="675" alt="" fetchpriority="high">
 <p>Quase todo gerador e repositório de modelos oferece STL, e cada vez mais também 3MF. Os dois descrevem a forma da peça, mas o 3MF carrega muito mais informação.</p>
 <h2>STL: só a malha</h2>
 <p>O STL existe desde os anos 1980. Ele descreve a superfície da peça como uma lista de triângulos e nada mais: não guarda cor, unidade, material nem posição de várias peças entre si. Por isso é universal. Qualquer fatiador, programa de CAD ou visualizador abre um STL.</p>
@@ -81,6 +81,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <p>Por ser compactado, o 3MF costuma ser menor do que o STL equivalente. Um modelo com muitos detalhes, como uma <a href="/pt-br/litofania/">litofania</a>, pode ter dezenas de megabytes em STL e bem menos em 3MF.</p>
 <h2>Meu fatiador abriu a peça em tamanho errado</h2>
 <p>Isso acontece com STL, porque o formato não guarda unidade. Se a peça aparecer 25 vezes menor, o programa interpretou milímetros como polegadas. No 3MF a unidade vai junto e o problema não acontece. Os arquivos do FDG Maker são sempre gerados em milímetros.</p>
+<h2>Antes de enviar para a máquina</h2>
+<p>O fatiador transforma a geometria em instruções para a sua impressora. Antes de imprimir:</p>
+<ul><li>Posicione a peça e confira se ela cabe no volume útil da máquina.</li><li>Avalie se precisa de suporte. Veja <a href="/pt-br/blog/suportes-e-orientacao-na-impressao-3d/">suportes e orientação</a>.</li><li>Fatie e percorra a prévia camada por camada, procurando áreas suspensas, paredes faltando ou trajetórias estranhas.</li><li>Confira a estimativa de material e de tempo.</li></ul>
+<p>Não use arquivos de G-code prontos, de origem desconhecida, sem validar se foram feitos para a sua impressora. E guarde o projeto editável (3MF) para fazer alterações depois.</p>
 <h2>Reparar um arquivo com problema</h2>
 <p>Se um STL de outra fonte dá erro no fatiador, o <a href="/pt-br/reparar-e-otimizar-stl/">reparo de STL</a> do site corrige a malha e corrige normais direto no navegador, sem enviar o arquivo para servidor.</p>
 <aside class="cta"><h2>Faça a sua peça</h2><p>Os geradores do FDG Maker são grátis, sem cadastro, e o arquivo é criado no seu navegador.</p><ul><li><a href="/pt-br/litofania/">Litofania</a></li><li><a href="/pt-br/reparar-e-otimizar-stl/">Reparo de stl</a></li></ul></aside></article><a class="back" href="/pt-br/blog/">← Todos os guias</a>

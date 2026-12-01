@@ -12,12 +12,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Layer height: 0.12, 0.2 or 0.28 mm? When to use each · FDG Maker</title>
-<meta name="description" content="How layer height affects surface finish, print time and strength, and which one to pick for text, functional parts and prototypes.">
+<title>Layer height, walls and infill: how to choose · FDG Maker</title>
+<meta name="description" content="How layer height, walls and infill affect finish, print time and strength, and what to choose for text, functional parts and prototypes.">
 <meta name="theme-color" content="#11161C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fdgmaker.com/en/blog/layer-height-guide/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/altura-de-camada-qual-usar/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/layer-height-guide/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/layer-height-guide/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/en/blog/layer-height-guide/"><meta property="og:title" content="Layer height: 0.12, 0.2 or 0.28 mm? When to use each · FDG Maker"><meta property="og:description" content="How layer height affects surface finish, print time and strength, and which one to pick for text, functional parts and prototypes."><meta property="og:image" content="https://fdgmaker.com/blog-img/camada.webp">
+<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/en/blog/layer-height-guide/"><meta property="og:title" content="Layer height, walls and infill: how to choose · FDG Maker"><meta property="og:description" content="How layer height, walls and infill affect finish, print time and strength, and what to choose for text, functional parts and prototypes."><meta property="og:image" content="https://fdgmaker.com/blog-img/camada.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>:root{
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 .cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
 .cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
 .cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Layer height: 0.12, 0.2 or 0.28 mm? When to use each", "description": "How layer height affects surface finish, print time and strength, and which one to pick for text, functional parts and prototypes.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://fdgmaker.com/en/blog/layer-height-guide/", "image": "https://fdgmaker.com/blog-img/camada.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Layer height, walls and infill: how to choose", "description": "How layer height, walls and infill affect finish, print time and strength, and what to choose for text, functional parts and prototypes.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://fdgmaker.com/en/blog/layer-height-guide/", "image": "https://fdgmaker.com/blog-img/camada.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
 <meta name="google-adsense-account" content="ca-pub-3513762975910194">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
 </head>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <header><div class="wrap"><a class="logo" href="/en/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
 <nav><a href="/en/">Home</a><a href="/en/models/">Models</a><a href="/en/blog/" aria-current="page">Blog</a></nav></div></header>
 <main><div class="wrap">
-<article><p class="eyebrow"><a href="/en/blog/">Blog</a> · <span class="tag">Slicer</span></p><h1>Layer height: 0.12, 0.2 or 0.28 mm? When to use each</h1><p class="lead">How layer height affects surface finish, print time and strength, and which one to pick for text, functional parts and prototypes.</p><p class="meta">Published December 1, 2026 · FDG Maker</p><img class="cover" src="/blog-img/camada.webp" width="1200" height="675" alt="" fetchpriority="high">
+<article><p class="eyebrow"><a href="/en/blog/">Blog</a> · <span class="tag">Slicer</span></p><h1>Layer height, walls and infill: how to choose</h1><p class="lead">How layer height, walls and infill affect finish, print time and strength, and what to choose for text, functional parts and prototypes.</p><p class="meta">Published December 1, 2026 · FDG Maker</p><img class="cover" src="/blog-img/camada.webp" width="1200" height="675" alt="" fetchpriority="high">
 <p>Layer height changes print time and appearance more than any other setting. Thinner layers make curves smoother but multiply the number of passes. Understanding the trade-off helps you pick the right value without wasting hours.</p>
 <h2>The nozzle rule</h2>
 <p>With a 0.4 mm nozzle, usable layer heights run from about 0.08 to 0.32 mm, or 20% to 80% of the nozzle diameter. Outside that range the plastic doesn&#x27;t lay down well: very thin layers clog and very thick ones lose adhesion to each other.</p>
@@ -80,6 +80,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <p>For prototypes, parts nobody will inspect closely and large items like <a href="/en/organizer-tray/">organizer trays</a> and Gridfinity baseplates, thick layers cut time considerably. Lines show on curves, but flat surfaces barely change.</p>
 <h2>Layer height and strength</h2>
 <p>Thicker layers don&#x27;t make a part weaker. In many tests, 0.2 to 0.28 mm layers bond even better, because each pass lays more hot plastic on the previous one. Strength depends more on wall count, infill and the part&#x27;s orientation on the bed.</p>
+<h2>Walls and infill</h2>
+<p>Layer height is only one of three settings that define a part. The other two are walls and infill.</p>
+<p>Walls (perimeters) form the outer shell. For strength, going from 2 to 3 or 4 walls is usually more effective than raising infill. Top and bottom solid layers also need enough thickness, typically 0.8 to 1 mm, so holes don&#x27;t show on the surface.</p>
+<p>Infill supports the top surfaces and adds strength. For light objects, 10% to 20% is a good start. Patterns like grid, cubic and gyroid distribute material differently; gyroid is strong in every direction and prints with less vibration. Structural parts need proper engineering.</p>
+<p>More infill, thinner layers and more walls all add time and material. Compare two versions in the slicer and print samples under the conditions the part will face.</p>
 <h2>Variable layer height</h2>
 <p>Bambu Studio, OrcaSlicer and PrusaSlicer offer adaptive layer height: thin layers only where the part curves and thick layers on straight sections. For vases and organic shapes it saves time without losing finish.</p>
 <h2>One detail for multi-color models</h2>
