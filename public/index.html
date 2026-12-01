@@ -293,6 +293,13 @@ select.sel,input.inp{font:14px var(--f-body);padding:9px 11px;border:1px solid v
 .compare td:not(:first-child),.compare th:not(:first-child){text-align:center}
 .scroll{overflow-x:auto}
 
+/* conteúdo estático (SSR) abaixo do gerador e do catálogo */
+.ssr{border-top:1px solid var(--line);margin-top:32px;padding:28px 0 40px;color:var(--muted);font-size:15px;line-height:1.6}
+.ssr .wrap{max-width:860px}.ssr h2{color:var(--text);font-size:22px;margin:0 0 10px}.ssr h3{color:var(--text);font-size:17px;margin:22px 0 8px}
+.ssr p{margin:6px 0}.ssr ul,.ssr ol{padding-left:20px;margin:6px 0}.ssr li{margin:4px 0}.ssr b,.ssr th{color:var(--text);font-weight:600}
+.ssr table{border-collapse:collapse;width:100%;max-width:560px}.ssr th,.ssr td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ssr details{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:6px 0;background:var(--surface)}.ssr summary{cursor:pointer;color:var(--text);font-weight:600}
+.ssr .ssr-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px}.ssr a{color:var(--accent-fg);text-decoration:underline;text-underline-offset:2px}
 /* faq */
 .faq{display:grid;gap:8px;max-width:820px}
 .faq details{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px}
@@ -3379,8 +3386,9 @@ function showView(v){currentView=v;document.querySelectorAll("[data-view]").forE
   document.querySelectorAll("#nav a").forEach(a=>{const h=a.getAttribute("href").slice(1);const on=h===v||(v==="gerador"&&cur&&h===(cur.kind==="ferramenta"?"ferramentas":"modelos"))||(v==="lucro"&&h==="custos");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||(RT&&RT.v)||"inicio";
-  if(h.startsWith("m-")&&byId[h.slice(2)]){openItem(byId[h.slice(2)]);scrollTo(0,0);document.title=tr(byId[h.slice(2)].name)+" · FDG Maker";return}
+  if(h.startsWith("m-")&&byId[h.slice(2)]){{const x=document.getElementById("ssr");if(x&&x.dataset.id!==h.slice(2))x.remove()}openItem(byId[h.slice(2)]);scrollTo(0,0);document.title=tr(byId[h.slice(2)].name)+" · FDG Maker";return}
   const v=h==="letra-caixa"?"letracaixa":["inicio","modelos","ferramentas","custos","lucro","gratis","ajuda","salvos","apoiar","privacidade","termos","licenca","cookies","contato"].includes(h)?h:"inicio";
+  {const x=document.getElementById("ssr");if(x&&x.dataset.id!==(v==="modelos"||v==="inicio"?"_modelo":v==="ferramentas"?"_ferramenta":""))x.remove()}
   showView(v);document.title=v==="inicio"?"FDG Maker — "+tr("modelos 3D sob medida"):tr({modelos:"Modelos",ferramentas:"Ferramentas",custos:"Calculadora de custos",lucro:"Lucro no marketplace",gratis:"Por que é grátis",apoiar:"Pague um café",ajuda:"Ajuda",salvos:"Salvos",letracaixa:"Letra caixa com LED",privacidade:"Política de privacidade",termos:"Termos de uso",licenca:"Licença de uso",cookies:"Política de cookies",contato:"Contato"}[v])+" · FDG Maker";
   if(v==="inicio")renderHome();else if(v==="modelos")renderCatalog();else if(v==="ferramentas")renderTools();else if(v==="custos")renderCost();else if(v==="lucro")renderProfit();else if(v==="salvos")renderSaved();else if(v==="apoiar")renderSupport();
   scrollTo(0,0);
