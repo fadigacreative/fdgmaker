@@ -8,3 +8,6 @@
   Cache-Control: public, max-age=300
 /favicon.svg
   Cache-Control: public, max-age=86400
+/_ssr/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300
