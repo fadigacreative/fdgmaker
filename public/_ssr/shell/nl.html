@@ -295,10 +295,10 @@ select.sel,input.inp{font:14px var(--f-body);padding:9px 11px;border:1px solid v
 
 /* conteúdo estático (SSR) abaixo do gerador e do catálogo */
 .ssr{border-top:1px solid var(--line);margin-top:32px;padding:28px 0 40px;color:var(--muted);font-size:15px;line-height:1.6}
-.ssr .wrap{max-width:860px}.ssr h2{color:var(--text);font-size:22px;margin:0 0 10px}.ssr h3{color:var(--text);font-size:17px;margin:22px 0 8px}
-.ssr p{margin:6px 0}.ssr ul,.ssr ol{padding-left:20px;margin:6px 0}.ssr li{margin:4px 0}.ssr b,.ssr th{color:var(--text);font-weight:600}
+.ssr .wrap{max-width:860px}.ssr h2{color:var(--ink);font-size:22px;margin:0 0 10px}.ssr h3{color:var(--ink);font-size:17px;margin:22px 0 8px}
+.ssr p{margin:6px 0}.ssr ul,.ssr ol{padding-left:20px;margin:6px 0}.ssr li{margin:4px 0}.ssr b,.ssr th{color:var(--ink);font-weight:600}
 .ssr table{border-collapse:collapse;width:100%;max-width:560px}.ssr th,.ssr td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.ssr details{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:6px 0;background:var(--surface)}.ssr summary{cursor:pointer;color:var(--text);font-weight:600}
+.ssr details{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:6px 0;background:var(--surface)}.ssr summary{cursor:pointer;color:var(--ink);font-weight:600}
 .ssr .ssr-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px}.ssr a{color:var(--accent-fg);text-decoration:underline;text-underline-offset:2px}
 /* faq */
 .faq{display:grid;gap:8px;max-width:820px}
@@ -805,7 +805,7 @@ footer .legal{border-top:1px solid var(--line);padding-block:16px;font-size:12.5
     <div><a class="logo" href="#inicio"><span class="wm"><b>FDG</b><span>MAKER</span></span></a><p class="note" style="margin-top:12px;max-width:34ch">Parametrische 3D-modellen voor wie print, cadeau geeft en verkoopt.</p></div>
     <div><h4>Maken</h4><ul><li><a href="#modelos">Alle modellen</a></li><li><a href="#ferramentas">Tools</a></li><li><a href="#modelos" data-cat="natal">Kerst 2026</a></li><li><a href="#modelos" data-cat="imagem">Vanuit afbeelding</a></li></ul></div>
     <div><h4>Zakelijk</h4><ul><li><a href="#custos">Kostencalculator</a></li><li><a href="#lucro">Winst op marketplace</a></li><li><a href="#gratis">Waarom het gratis is</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="#ajuda">Veelgestelde vragen</a></li><li><a href="#salvos">Opgeslagen en recent</a></li><li><a href="#apoiar">Trakteer op een koffie</a></li><li><a href="#contato">Contact</a></li><li><a href="#privacidade">Privacybeleid</a></li><li><a href="#termos">Gebruiksvoorwaarden</a></li><li><a href="#licenca">Gebruikslicentie</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#cookies" id="privPrefs">Privacyvoorkeuren</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#ajuda">Veelgestelde vragen</a></li><li><a href="/en/blog/" id="blogLink">Blog</a></li><li><a href="#salvos">Opgeslagen en recent</a></li><li><a href="#apoiar">Trakteer op een koffie</a></li><li><a href="#contato">Contact</a></li><li><a href="#privacidade">Privacybeleid</a></li><li><a href="#termos">Gebruiksvoorwaarden</a></li><li><a href="#licenca">Gebruikslicentie</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#cookies" id="privPrefs">Privacyvoorkeuren</a></li></ul></div>
   </div>
   <div class="wrap legal"><span>© 2026 FDG Maker</span><span>Bestanden worden in je browser verwerkt.</span></div>
 </footer>
@@ -3530,6 +3530,7 @@ try{const q=new URLSearchParams(location.search),m=q.get("m"),pp0=q.get("p"),pp=
   if(!LS.get("consent",null)&&!EU)show();
   bar.onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;LS.set("consent",b.dataset.c);apply(b.dataset.c);bar.hidden=true};
   $("#privPrefs").onclick=e=>{e.preventDefault();try{if(EU&&window.googlefc&&googlefc.callbackQueue){googlefc.callbackQueue.push(googlefc.showRevocationMessage);return}}catch(_){}show()}}
+{const a=document.getElementById("blogLink");if(a)a.href=LANG==="pt"?"/pt-br/blog/":"/en/blog/"}
 /* ================= CONTATO ================= */
 {const f=$("#contactForm"),note=$("#cfNote"),t0=Date.now();
   $("#cfCopy").onclick=async()=>{try{await navigator.clipboard.writeText("contact@fdgmaker.com");toast("E-mail copiado")}catch(e){toast("Selecione o e-mail e copie.")}};
