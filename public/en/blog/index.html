@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Consent Mode v2 -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],wait_for_update:500});gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});gtag("set","ads_data_redaction",true);try{if(localStorage.getItem("fatia:consent")==='"no"'){gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T4Z4KXD3');</script>
+<script>window.addEventListener('hashchange',function(){setTimeout(function(){window.dataLayer.push({event:'virtual_page_view',page_location:location.href,page_path:location.pathname+location.hash,page_title:document.title})},300)});</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQX98ZZH5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FDG Maker Blog: 3D printing guides</title>
+<meta name="description" content="Practical 3D printing guides: filaments, two-color prints, layer height, lithophanes, Gridfinity, pricing and fits.">
+<meta name="theme-color" content="#11161C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fdgmaker.com/en/blog/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fdgmaker.com/en/blog/"><meta property="og:title" content="FDG Maker Blog: 3D printing guides"><meta property="og:description" content="Practical 3D printing guides: filaments, two-color prints, layer height, lithophanes, Gridfinity, pricing and fits."><meta property="og:image" content="https://fdgmaker.com/logo-fdg-maker.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --sunk:#E3E8ED; --ink:#15202B; --muted:#5A6775; --line:#D3DAE1;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#F1FFC2; --accent-fg:#4A6600; --part2:#2C3A47; --plate:#DCE2E8; --grid:#B9C3CD; --ok:#1F8A5B; --warn:#B7791F;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}
+
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--f-body)}
+a{color:var(--accent-fg)}.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line)}header .wrap{max-width:1100px;display:flex;align-items:center;gap:20px;justify-content:space-between;padding-block:14px}
+.logo{text-decoration:none}.wm{display:inline-flex;align-items:baseline;gap:.42em;line-height:1}.wm b{font:700 22px/1 var(--f-display);letter-spacing:.02em;color:var(--ink)}.wm span{font:500 14px/1 var(--f-display);letter-spacing:.32em;color:var(--accent-fg)}
+nav{display:flex;gap:18px;font-weight:500}nav a{color:var(--ink);text-decoration:none}nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+main{padding-block:36px 56px}.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h1{font:700 clamp(28px,4vw,40px)/1.15 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}h2{font:600 22px/1.3 var(--f-display);margin:36px 0 10px;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);margin:0 0 8px}.meta{font-size:13px;color:var(--muted);margin:0 0 28px}article p,article li{max-width:68ch}article ul{padding-left:22px}
+.cta{margin:40px 0 0;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.cta h2{margin:0 0 6px;font-size:19px}.cta p{margin:0 0 14px;color:var(--muted)}
+.cta ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.cta a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}.list li{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 20px}
+.list h2{margin:0 0 6px;font-size:20px}.list h2 a{color:var(--ink);text-decoration:none}.list p{margin:0 0 8px;color:var(--muted)}.back{display:inline-block;margin-top:32px}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}footer .wrap{max-width:1100px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--muted)}
+.cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
+.cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "FDG Maker Blog: 3D printing guides", "description": "Practical 3D printing guides: filaments, two-color prints, layer height, lithophanes, Gridfinity, pricing and fits.", "url": "https://fdgmaker.com/en/blog/", "inLanguage": "en"}</script>
+<meta name="google-adsense-account" content="ca-pub-3513762975910194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/en/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
+<nav><a href="/en/">Home</a><a href="/en/models/">Models</a><a href="/en/blog/" aria-current="page">Blog</a></nav></div></header>
+<main><div class="wrap">
+<h1>FDG Maker Blog: 3D printing guides</h1><p class="lead">Practical guides to get more out of your 3D prints, written by the people who build the FDG Maker generators.</p><ul class="list"><li><h2><a href="/en/blog/two-color-printing-without-ams/">How to print in two colors without an AMS (filament change at a layer)</a></h2><p>Step by step guide to printing names and text in a second color by swapping filament at a specific layer in Bambu Studio, OrcaSlicer, PrusaSlicer and Cura.</p><a href="/en/blog/two-color-printing-without-ams/">Read guide →</a></li><li><h2><a href="/en/blog/pla-vs-petg-vs-asa/">PLA vs PETG vs ASA: which filament to use for each part</a></h2><p>A practical comparison of PLA, PETG and ASA: heat and sun resistance, flexibility and ease of printing, with examples of parts for each.</p><a href="/en/blog/pla-vs-petg-vs-asa/">Read guide →</a></li><li><h2><a href="/en/blog/how-to-price-3d-prints/">How much to charge for a 3D printed part</a></h2><p>How to work out the real cost of a 3D print (filament, electricity, wear, failures and labor) and set a selling price, including on marketplaces.</p><a href="/en/blog/how-to-price-3d-prints/">Read guide →</a></li><li><h2><a href="/en/blog/layer-height-guide/">Layer height: 0.12, 0.2 or 0.28 mm? When to use each</a></h2><p>How layer height affects surface finish, print time and strength, and which one to pick for text, functional parts and prototypes.</p><a href="/en/blog/layer-height-guide/">Read guide →</a></li><li><h2><a href="/en/blog/lithophane-photo-and-print-settings/">Lithophanes: how to choose the photo and print it sharp</a></h2><p>What makes a photo work as a lithophane, which slicer settings to use and how to light the finished print.</p><a href="/en/blog/lithophane-photo-and-print-settings/">Read guide →</a></li><li><h2><a href="/en/blog/gridfinity-getting-started/">Gridfinity: what it is and how to start organizing your drawers</a></h2><p>Understand the modular Gridfinity system, the 42 mm grid and how to size a baseplate for your drawer.</p><a href="/en/blog/gridfinity-getting-started/">Read guide →</a></li><li><h2><a href="/en/blog/stl-vs-3mf/">STL vs 3MF: what&#x27;s the difference and which to download</a></h2><p>The difference between the STL and 3MF formats, when each is better and how to open multi-color files in your slicer.</p><a href="/en/blog/stl-vs-3mf/">Read guide →</a></li><li><h2><a href="/en/blog/clearances-and-tolerances-for-fits/">Clearances and tolerances: making lids and fits that work</a></h2><p>How much clearance to use for lids, threads, press fits and moving 3D printed parts, and how to test your printer.</p><a href="/en/blog/clearances-and-tolerances-for-fits/">Read guide →</a></li></ul>
+</div></main>
+<footer><div class="wrap"><span>© 2026 FDG Maker</span><span><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/en/cookies/">Cookies</a> · <a href="/en/contact/">Contact</a></span></div></footer>
+<div id="cookieBar" class="cookiebar" role="dialog" aria-label="Cookies" hidden><p>We use cookies for analytics and to show ads, which keep the site free. You can accept or decline.</p><div><a href="/en/cookies/">Learn more</a><button type="button" data-c="no">Decline</button><button type="button" data-c="yes">Accept</button></div></div>
+<script>(function(){var b=document.getElementById("cookieBar"),EU=/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Faroe|Azores))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||""),v=null;try{v=JSON.parse(localStorage.getItem("fatia:consent"))}catch(e){}
+if(!v&&!EU)b.hidden=false;b.onclick=function(e){var t=e.target.closest("[data-c]");if(!t)return;var c=t.getAttribute("data-c"),st=c==="yes"?"granted":"denied";try{localStorage.setItem("fatia:consent",JSON.stringify(c))}catch(_){}
+try{gtag("consent","update",{ad_storage:st,ad_user_data:st,ad_personalization:st,analytics_storage:st})}catch(_){}if(c==="no")(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;b.hidden=true}})();</script>
+</body>
+</html>
