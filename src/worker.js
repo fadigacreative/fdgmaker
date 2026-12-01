@@ -95,6 +95,11 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/api/contact") return contact(req, env);
+    /* blog: páginas estáticas em public/<idioma>/blog/ */
+    if (/^\/(pt-br|en)\/blog(\/|$)/.test(url.pathname)) {
+      if (!url.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(url.pathname)) return Response.redirect(B + url.pathname + "/" + url.search, 301);
+      return env.ASSETS.fetch(req);
+    }
     const seg = url.pathname.split("/")[1];
     if (R.langs && Object.values(SEGS).includes(seg)) return page(req, env, url);
     return env.ASSETS.fetch(req);
