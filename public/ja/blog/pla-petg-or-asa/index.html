@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Consent Mode v2 -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],wait_for_update:500});gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});gtag("set","ads_data_redaction",true);try{if(localStorage.getItem("fatia:consent")==='"no"'){gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T4Z4KXD3');</script>
+<script>window.addEventListener('hashchange',function(){setTimeout(function(){window.dataLayer.push({event:'virtual_page_view',page_location:location.href,page_path:location.pathname+location.hash,page_title:document.title})},300)});</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQX98ZZH5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLA、PETG、ABS、ASA、TPU：パーツに合ったフィラメントの選び方 · FDG Maker</title>
+<meta name="description" content="PLA、PETG、ABS、ASA、TPU の耐熱性、耐候性、柔軟性、造形のしやすさを、パーツの例とともに比較します。">
+<meta name="theme-color" content="#11161C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fdgmaker.com/ja/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/pla-petg-ou-asa/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/pla-vs-petg-vs-asa/"><link rel="alternate" hreflang="es" href="https://fdgmaker.com/es/blog/pla-petg-o-asa/"><link rel="alternate" hreflang="de" href="https://fdgmaker.com/de/blog/pla-petg-oder-asa/"><link rel="alternate" hreflang="fr" href="https://fdgmaker.com/fr/blog/pla-petg-ou-asa/"><link rel="alternate" hreflang="it" href="https://fdgmaker.com/it/blog/pla-petg-o-asa/"><link rel="alternate" hreflang="nl" href="https://fdgmaker.com/nl/blog/pla-petg-of-asa/"><link rel="alternate" hreflang="pl" href="https://fdgmaker.com/pl/blog/pla-petg-czy-asa/"><link rel="alternate" hreflang="cs" href="https://fdgmaker.com/cs/blog/pla-petg-nebo-asa/"><link rel="alternate" hreflang="ru" href="https://fdgmaker.com/ru/blog/pla-petg-ili-asa/"><link rel="alternate" hreflang="tr" href="https://fdgmaker.com/tr/blog/pla-petg-abs-asa-tpu-hangi-filament/"><link rel="alternate" hreflang="ja" href="https://fdgmaker.com/ja/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="ko" href="https://fdgmaker.com/ko/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="zh-Hans" href="https://fdgmaker.com/zh-cn/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="zh-Hant" href="https://fdgmaker.com/zh-tw/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/pla-vs-petg-vs-asa/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/ja/blog/pla-petg-or-asa/"><meta property="og:title" content="PLA、PETG、ABS、ASA、TPU：パーツに合ったフィラメントの選び方 · FDG Maker"><meta property="og:description" content="PLA、PETG、ABS、ASA、TPU の耐熱性、耐候性、柔軟性、造形のしやすさを、パーツの例とともに比較します。"><meta property="og:image" content="https://fdgmaker.com/blog-img/filamento.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --sunk:#E3E8ED; --ink:#15202B; --muted:#5A6775; --line:#D3DAE1;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#F1FFC2; --accent-fg:#4A6600; --part2:#2C3A47; --plate:#DCE2E8; --grid:#B9C3CD; --ok:#1F8A5B; --warn:#B7791F;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}
+
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--f-body)}
+a{color:var(--accent-fg)}.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line)}header .wrap{max-width:1100px;display:flex;align-items:center;gap:20px;justify-content:space-between;padding-block:14px}
+.logo{text-decoration:none}.wm{display:inline-flex;align-items:baseline;gap:.42em;line-height:1}.wm b{font:700 22px/1 var(--f-display);letter-spacing:.02em;color:var(--ink)}.wm span{font:500 14px/1 var(--f-display);letter-spacing:.32em;color:var(--accent-fg)}
+nav{display:flex;gap:18px;font-weight:500}nav a{color:var(--ink);text-decoration:none}nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+main{padding-block:36px 56px}.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h1{font:700 clamp(28px,4vw,40px)/1.15 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}h2{font:600 22px/1.3 var(--f-display);margin:36px 0 10px;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);margin:0 0 8px}.meta{font-size:13px;color:var(--muted);margin:0 0 28px}article p,article li{max-width:68ch}article ul{padding-left:22px}
+.cta{margin:40px 0 0;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.cta h2{margin:0 0 6px;font-size:19px}.cta p{margin:0 0 14px;color:var(--muted)}
+.cta ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.cta a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}.list li{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 20px}
+.list h2{margin:0 0 6px;font-size:20px}.list h2 a{color:var(--ink);text-decoration:none}.list p{margin:0 0 8px;color:var(--muted)}.back{display:inline-block;margin-top:32px}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);background:var(--sunk);margin:0 0 28px}
+.tag{display:inline-block;font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-fg)}
+.wide{max-width:1100px}.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--surface);padding:14px;margin:28px 0 44px;text-decoration:none;color:inherit}
+.feat img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);display:block}.feat h2{font-size:clamp(22px,2.6vw,30px);margin:10px 0 10px;color:var(--ink)}.feat p{color:var(--muted);margin:0 0 14px}.feat .go{font-weight:600;color:var(--accent-fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;list-style:none;padding:0;margin:16px 0 0}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--sunk)}.card div{padding:14px 16px 18px}.card h3{font:600 18px/1.3 var(--f-display);margin:8px 0 6px;color:var(--ink);text-wrap:balance}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.sech{font:600 13px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:36px 0 0}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:12px;padding:10px}.feat div{padding:4px 6px 10px}}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}footer .wrap{max-width:1100px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--muted)}
+.cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
+.cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PLA、PETG、ABS、ASA、TPU：パーツに合ったフィラメントの選び方", "description": "PLA、PETG、ABS、ASA、TPU の耐熱性、耐候性、柔軟性、造形のしやすさを、パーツの例とともに比較します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ja", "mainEntityOfPage": "https://fdgmaker.com/ja/blog/pla-petg-or-asa/", "image": "https://fdgmaker.com/blog-img/filamento.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
+<meta name="google-adsense-account" content="ca-pub-3513762975910194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/ja/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
+<nav><a href="/ja/">ホーム</a><a href="/ja/models/">モデル</a><a href="/ja/blog/" aria-current="page">ブログ</a></nav></div></header>
+<main><div class="wrap">
+<article><p class="eyebrow"><a href="/ja/blog/">ブログ</a> · <span class="tag">材料</span></p><h1>PLA、PETG、ABS、ASA、TPU：パーツに合ったフィラメントの選び方</h1><p class="lead">PLA、PETG、ABS、ASA、TPU の耐熱性、耐候性、柔軟性、造形のしやすさを、パーツの例とともに比較します。</p><p class="meta">2026年12月1日公開 · FDG Maker</p><img class="cover" src="/blog-img/filamento.webp" width="1200" height="675" alt="" fetchpriority="high">
+<p>適切なフィラメントを選ぶことで、車内で変形したり、日光で色あせたり、最初の使用時に破損したりする問題の多くを防げます。万能なフィラメントはありませんが、5種類の材料を用途に合わせて使い分ければ、ほとんどの用途に対応できます。</p>
+<h2>PLA：屋内用パーツの標準材料</h2>
+<p>PLA は最も造形しやすい材料です。プレート温度をそれほど高くする必要がなく（55〜60 °C）、反りが少なく、小さな文字や質感などの細部も再現できます。<a href="/ja/name-keychain/">名前入りキーホルダー</a>、<a href="/ja/coaster-with-text/">コースター</a>、装飾品、引き出しの収納用品、試作品に適しています。</p>
+<p>弱点は熱です。PLA は55〜60 °C付近で軟化し始めます。夏の車のダッシュボードに置き忘れると、数時間で変形する可能性があります。日光にさらし続けると、時間の経過とともに脆くなります。</p>
+<h2>PETG：丈夫で適度な柔軟性</h2>
+<p>PETG はより高い温度（約75〜80 °C）に耐え、割れにくく、湿気や水との接触にも強い材料です。屋根のある場所の<a href="/ja/notice-sign/">注意表示プレート</a>、スタンド、フック、キッチン用品、衝撃を受けるパーツに適しています。</p>
+<p>プリント時には高めのプレート温度（70〜85 °C）が必要で、糸引きが発生しやすい傾向があります。リトラクション速度を下げ、事前にフィラメントを乾燥させると効果的です。平滑な PEI プレートには強く密着しすぎるため、スティックのりを薄く塗って剥離層として使いましょう。</p>
+<h2>ASA：日光にさらされる屋外向け</h2>
+<p>ASA は ABS に近い材料ですが、重要な違いとして紫外線への耐性があります。外壁のプレート、家の番地表示、ベランダの<a href="/ja/wall-planter/">壁掛け植木鉢</a>、自動車部品など、屋外で使うパーツに適しています。</p>
+<p>90〜110 °Cのプレート温度と、できれば密閉型プリンターが必要です。そうでないと層間剥離や角の反りが発生することがあります。造形中に臭いが出るため、換気の良い場所でプリントしてください。</p>
+<h2>ABS：耐熱性に優れるが造形が難しい</h2>
+<p>ABS はほとんどの PLA より耐熱性が高く、研磨や接着も容易です。一方で、冷却時の収縮が大きく、反りや層間のひび割れが生じます。高温のプレート、密閉型プリンター、十分な排気が必要です。造形中に蒸気が発生するためです。屋外用パーツには ASA の方が適していることが多いです。</p>
+<h2>TPU：柔軟なフィラメント</h2>
+<p>TPU はゴムのような弾性を持つ造形材料です。緩衝材、カバー、滑り止め脚、リストバンド、シール材に適しています。ショア硬度（85A、95A）は柔軟性の指標で、数値が低いほど柔らかく造形が難しくなります。速度を落とし、リトラクションを少なくするか無効にして、ダイレクトドライブ（direct drive）方式のエクストルーダーを優先しましょう。</p>
+<h2>用途別のまとめ</h2>
+<ul><li>屋内、装飾、ギフト：PLA。</li><li>実用パーツ、キッチン、浴室、衝撃を受けるもの：PETG。</li><li>日光、雨、車内の熱：ASA。</li><li>閉じた高温環境で使う技術部品：ABS。</li><li>曲げたり衝撃を吸収したりするパーツ：TPU。</li><li>食品に触れるパーツ：PETG を優先し、層の隙間に汚れがたまることに注意してください。繰り返しの使用には理想的ではありません。</li></ul>
+<h2>すべての材料に共通するポイント</h2>
+<p>吸湿したフィラメントは造形品質が低下し、気泡、糸引き、粗い表面が発生します。スプールはシリカゲルと一緒に密閉袋で保管し、ノズルからパチパチと音がし始めたら、作業を続ける前に数時間乾燥させましょう。</p>
+<p>FDG Maker のモデル生成ツールでは、各モデルに推奨材料と積層ピッチが示されています。スライサーで設定を調整する際の出発点として活用してください。</p>
+<aside class="cta"><h2>自分だけのパーツを作る</h2><p>FDG Maker のモデル生成ツールは無料で、登録不要です。ファイルはブラウザー内で生成されます。</p><ul><li><a href="/ja/name-keychain/">名前入りキーホルダー</a></li><li><a href="/ja/coaster-with-text/">コースター</a></li><li><a href="/ja/notice-sign/">注意表示プレート</a></li><li><a href="/ja/wall-planter/">壁掛け植木鉢</a></li></ul></aside></article><a class="back" href="/ja/blog/">← すべてのガイド</a>
+</div></main>
+<footer><div class="wrap"><span>© 2026 FDG Maker</span><span><a href="/ja/privacy/">プライバシーポリシー</a> · <a href="/ja/terms/">利用規約</a> · <a href="/ja/cookies/">Cookie</a> · <a href="/ja/contact/">お問い合わせ</a></span></div></footer>
+<div id="cookieBar" class="cookiebar" role="dialog" aria-label="Cookies" hidden><p>当サイトでは、無料での運営を維持するため、アクセス解析と広告表示に Cookie を使用しています。同意するか拒否するかを選択できます。</p><div><a href="/ja/cookies/">詳しく見る</a><button type="button" data-c="no">拒否する</button><button type="button" data-c="yes">同意する</button></div></div>
+<script>(function(){var b=document.getElementById("cookieBar"),EU=/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Faroe|Azores))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||""),v=null;try{v=JSON.parse(localStorage.getItem("fatia:consent"))}catch(e){}
+if(!v&&!EU)b.hidden=false;b.onclick=function(e){var t=e.target.closest("[data-c]");if(!t)return;var c=t.getAttribute("data-c"),st=c==="yes"?"granted":"denied";try{localStorage.setItem("fatia:consent",JSON.stringify(c))}catch(_){}
+try{gtag("consent","update",{ad_storage:st,ad_user_data:st,ad_personalization:st,analytics_storage:st})}catch(_){}if(c==="no")(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;b.hidden=true}})();</script>
+</body>
+</html>

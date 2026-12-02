@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Consent Mode v2 -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],wait_for_update:500});gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});gtag("set","ads_data_redaction",true);try{if(localStorage.getItem("fatia:consent")==='"no"'){gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T4Z4KXD3');</script>
+<script>window.addEventListener('hashchange',function(){setTimeout(function(){window.dataLayer.push({event:'virtual_page_view',page_location:location.href,page_path:location.pathname+location.hash,page_title:document.title})},300)});</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4CQX98ZZH5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4CQX98ZZH5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLA, PETG, ABS, ASA e TPU: quale filamento usare per ogni pezzo · FDG Maker</title>
+<meta name="description" content="Confronto pratico tra PLA, PETG, ABS, ASA e TPU: resistenza al calore e al sole, flessibilità e facilità di stampa, con esempi di pezzi.">
+<meta name="theme-color" content="#11161C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fdgmaker.com/it/blog/pla-petg-o-asa/"><link rel="alternate" hreflang="pt-BR" href="https://fdgmaker.com/pt-br/blog/pla-petg-ou-asa/"><link rel="alternate" hreflang="en" href="https://fdgmaker.com/en/blog/pla-vs-petg-vs-asa/"><link rel="alternate" hreflang="es" href="https://fdgmaker.com/es/blog/pla-petg-o-asa/"><link rel="alternate" hreflang="de" href="https://fdgmaker.com/de/blog/pla-petg-oder-asa/"><link rel="alternate" hreflang="fr" href="https://fdgmaker.com/fr/blog/pla-petg-ou-asa/"><link rel="alternate" hreflang="it" href="https://fdgmaker.com/it/blog/pla-petg-o-asa/"><link rel="alternate" hreflang="nl" href="https://fdgmaker.com/nl/blog/pla-petg-of-asa/"><link rel="alternate" hreflang="pl" href="https://fdgmaker.com/pl/blog/pla-petg-czy-asa/"><link rel="alternate" hreflang="cs" href="https://fdgmaker.com/cs/blog/pla-petg-nebo-asa/"><link rel="alternate" hreflang="ru" href="https://fdgmaker.com/ru/blog/pla-petg-ili-asa/"><link rel="alternate" hreflang="tr" href="https://fdgmaker.com/tr/blog/pla-petg-abs-asa-tpu-hangi-filament/"><link rel="alternate" hreflang="ja" href="https://fdgmaker.com/ja/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="ko" href="https://fdgmaker.com/ko/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="zh-Hans" href="https://fdgmaker.com/zh-cn/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="zh-Hant" href="https://fdgmaker.com/zh-tw/blog/pla-petg-or-asa/"><link rel="alternate" hreflang="x-default" href="https://fdgmaker.com/en/blog/pla-vs-petg-vs-asa/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://fdgmaker.com/it/blog/pla-petg-o-asa/"><meta property="og:title" content="PLA, PETG, ABS, ASA e TPU: quale filamento usare per ogni pezzo · FDG Maker"><meta property="og:description" content="Confronto pratico tra PLA, PETG, ABS, ASA e TPU: resistenza al calore e al sole, flessibilità e facilità di stampa, con esempi di pezzi."><meta property="og:image" content="https://fdgmaker.com/blog-img/filamento.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --sunk:#E3E8ED; --ink:#15202B; --muted:#5A6775; --line:#D3DAE1;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#F1FFC2; --accent-fg:#4A6600; --part2:#2C3A47; --plate:#DCE2E8; --grid:#B9C3CD; --ok:#1F8A5B; --warn:#B7791F;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161C; --surface:#182029; --sunk:#0D1217; --ink:#E6EBF0; --muted:#94A1AE; --line:#29333E;
+  --accent:#D6FF27; --accent-ink:#1A2200; --accent-soft:#2A3310; --accent-fg:#D6FF27; --part2:#D9E1E8; --plate:#1C252E; --grid:#33404C; --ok:#4CC28C; --warn:#E0A84A; color-scheme:dark}
+
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--f-body)}
+a{color:var(--accent-fg)}.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line)}header .wrap{max-width:1100px;display:flex;align-items:center;gap:20px;justify-content:space-between;padding-block:14px}
+.logo{text-decoration:none}.wm{display:inline-flex;align-items:baseline;gap:.42em;line-height:1}.wm b{font:700 22px/1 var(--f-display);letter-spacing:.02em;color:var(--ink)}.wm span{font:500 14px/1 var(--f-display);letter-spacing:.32em;color:var(--accent-fg)}
+nav{display:flex;gap:18px;font-weight:500}nav a{color:var(--ink);text-decoration:none}nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+main{padding-block:36px 56px}.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h1{font:700 clamp(28px,4vw,40px)/1.15 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}h2{font:600 22px/1.3 var(--f-display);margin:36px 0 10px;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);margin:0 0 8px}.meta{font-size:13px;color:var(--muted);margin:0 0 28px}article p,article li{max-width:68ch}article ul{padding-left:22px}
+.cta{margin:40px 0 0;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.cta h2{margin:0 0 6px;font-size:19px}.cta p{margin:0 0 14px;color:var(--muted)}
+.cta ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.cta a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}.list li{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 20px}
+.list h2{margin:0 0 6px;font-size:20px}.list h2 a{color:var(--ink);text-decoration:none}.list p{margin:0 0 8px;color:var(--muted)}.back{display:inline-block;margin-top:32px}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);background:var(--sunk);margin:0 0 28px}
+.tag{display:inline-block;font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-fg)}
+.wide{max-width:1100px}.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--surface);padding:14px;margin:28px 0 44px;text-decoration:none;color:inherit}
+.feat img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);display:block}.feat h2{font-size:clamp(22px,2.6vw,30px);margin:10px 0 10px;color:var(--ink)}.feat p{color:var(--muted);margin:0 0 14px}.feat .go{font-weight:600;color:var(--accent-fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;list-style:none;padding:0;margin:16px 0 0}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;text-decoration:none;color:inherit}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--sunk)}.card div{padding:14px 16px 18px}.card h3{font:600 18px/1.3 var(--f-display);margin:8px 0 6px;color:var(--ink);text-wrap:balance}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.sech{font:600 13px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:36px 0 0}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:12px;padding:10px}.feat div{padding:4px 6px 10px}}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}footer .wrap{max-width:1100px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}footer a{color:var(--muted)}
+.cookiebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.15);font-size:14px;z-index:20}
+.cookiebar p{margin:0 0 10px}.cookiebar div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.cookiebar button,.cookiebar a{font:600 14px var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.cookiebar button[data-c="yes"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}[hidden]{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PLA, PETG, ABS, ASA e TPU: quale filamento usare per ogni pezzo", "description": "Confronto pratico tra PLA, PETG, ABS, ASA e TPU: resistenza al calore e al sole, flessibilità e facilità di stampa, con esempi di pezzi.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "it", "mainEntityOfPage": "https://fdgmaker.com/it/blog/pla-petg-o-asa/", "image": "https://fdgmaker.com/blog-img/filamento.webp", "author": {"@type": "Organization", "name": "FDG Maker", "url": "https://fdgmaker.com/"}, "publisher": {"@type": "Organization", "name": "FDG Maker", "logo": {"@type": "ImageObject", "url": "https://fdgmaker.com/logo-fdg-maker.png"}}}</script>
+<meta name="google-adsense-account" content="ca-pub-3513762975910194">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3513762975910194" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/it/" aria-label="FDG Maker"><span class="wm"><b>FDG</b><span>MAKER</span></span></a>
+<nav><a href="/it/">Home</a><a href="/it/models/">Modelli</a><a href="/it/blog/" aria-current="page">Blog</a></nav></div></header>
+<main><div class="wrap">
+<article><p class="eyebrow"><a href="/it/blog/">Blog</a> · <span class="tag">Materiali</span></p><h1>PLA, PETG, ABS, ASA e TPU: quale filamento usare per ogni pezzo</h1><p class="lead">Confronto pratico tra PLA, PETG, ABS, ASA e TPU: resistenza al calore e al sole, flessibilità e facilità di stampa, con esempi di pezzi.</p><p class="meta">Pubblicato il 1° dicembre 2026 · FDG Maker</p><img class="cover" src="/blog-img/filamento.webp" width="1200" height="675" alt="" fetchpriority="high">
+<p>Scegliere il filamento giusto evita gran parte dei pezzi che si deformano in auto, scoloriscono al sole o si rompono al primo utilizzo. Non esiste un filamento universale: cinque famiglie di materiali risolvono quasi tutto, purché siano utilizzate nel contesto giusto.</p>
+<h2>PLA: lo standard per i pezzi da interno</h2>
+<p>Il PLA è il più facile da stampare. Non richiede un piano molto caldo (55-60 °C), si deforma pochissimo e consente dettagli fini, come lettere piccole e texture. È la scelta giusta per <a href="/it/portachiavi-con-nome/">portachiavi con nome</a>, <a href="/it/sottobicchiere-con-testo/">sottobicchieri</a>, decorazioni, organizer per cassetti e prototipi.</p>
+<p>Il punto debole è il calore. Il PLA inizia ad ammorbidirsi intorno a 55-60 °C. Un pezzo dimenticato sul cruscotto dell’auto in estate può deformarsi in poche ore. Con il tempo diventa anche fragile se esposto al sole.</p>
+<h2>PETG: resistente e leggermente flessibile</h2>
+<p>Il PETG sopporta più calore (circa 75-80 °C), è meno fragile e tollera bene l’umidità e il contatto con l’acqua. È adatto a <a href="/it/cartello-di-avviso/">cartelli di avviso</a> in aree coperte, supporti, ganci, pezzi da cucina e oggetti soggetti a urti.</p>
+<p>Durante la stampa richiede un piano più caldo (70-85 °C) e tende a formare fili. Ridurre la velocità di retrazione e asciugare prima il filamento aiuta molto. Aderisce eccessivamente ai piani in PEI liscio: usa uno strato di colla stick come separatore.</p>
+<h2>ASA: per il sole e gli ambienti esterni</h2>
+<p>L’ASA è simile all’ABS, con una differenza importante: resiste ai raggi UV. È il materiale adatto ai pezzi da lasciare all’aperto, come targhe per facciate, numeri civici, <a href="/it/vaso-da-parete/">vasi da parete</a> sul balcone e componenti per auto.</p>
+<p>Richiede un piano a 90-110 °C e, preferibilmente, una stampante chiusa. Altrimenti gli strati possono staccarsi e il pezzo deformarsi agli angoli. Durante la stampa emette odori, quindi stampa in un ambiente ventilato.</p>
+<h2>ABS: resistente al calore, ma impegnativo</h2>
+<p>L’ABS sopporta più calore della maggior parte dei PLA ed è facile da carteggiare e incollare. Tuttavia, si contrae molto raffreddandosi, causando deformazioni e crepe tra gli strati. Richiede un piano caldo, una stampante chiusa e una buona aspirazione, perché rilascia vapori. Per i pezzi da esterno, l’ASA è solitamente preferibile.</p>
+<h2>TPU: il filamento flessibile</h2>
+<p>Il TPU è un materiale gommoso stampabile. È adatto ad ammortizzatori, custodie, piedini antiscivolo, braccialetti e guarnizioni. La durezza Shore (85A, 95A) indica il grado di flessibilità: più basso è il numero, più morbido è il materiale e più difficile è stamparlo. Stampa lentamente, con poca o nessuna retrazione, e preferisci estrusori a trazione diretta (direct drive).</p>
+<h2>Riepilogo rapido</h2>
+<ul><li>Uso interno, decorazioni e regali: PLA.</li><li>Pezzi funzionali, da cucina, da bagno o soggetti a urti: PETG.</li><li>Sole, pioggia e calore in auto: ASA.</li><li>Pezzi tecnici in ambienti chiusi e caldi: ABS.</li><li>Pezzi che devono flettersi o ammortizzare: TPU.</li><li>Pezzi a contatto con alimenti: preferisci il PETG, ricordando che gli interstizi tra gli strati accumulano sporco; non è ideale per usi ripetuti.</li></ul>
+<h2>Un consiglio valido per tutti</h2>
+<p>Il filamento umido si stampa male: produce bolle, fili e superfici ruvide. Conserva le bobine in sacchetti chiusi con gel di silice e, se senti scoppiettii dall’ugello, asciuga la bobina per qualche ora prima di continuare.</p>
+<p>Nei generatori di FDG Maker, ogni modello include un suggerimento per il materiale e l’altezza dello strato. È un buon punto di partenza per configurare lo slicer.</p>
+<aside class="cta"><h2>Crea il tuo pezzo</h2><p>I generatori di FDG Maker sono gratuiti, non richiedono registrazione e il file viene creato direttamente nel tuo browser.</p><ul><li><a href="/it/portachiavi-con-nome/">Portachiavi con nome</a></li><li><a href="/it/sottobicchiere-con-testo/">Sottobicchieri</a></li><li><a href="/it/cartello-di-avviso/">Cartelli di avviso</a></li><li><a href="/it/vaso-da-parete/">Vasi da parete</a></li></ul></aside></article><a class="back" href="/it/blog/">← Tutte le guide</a>
+</div></main>
+<footer><div class="wrap"><span>© 2026 FDG Maker</span><span><a href="/it/privacy/">Informativa sulla privacy</a> · <a href="/it/terms/">Termini di utilizzo</a> · <a href="/it/cookies/">Cookie</a> · <a href="/it/contact/">Contatti</a></span></div></footer>
+<div id="cookieBar" class="cookiebar" role="dialog" aria-label="Cookies" hidden><p>Utilizziamo i cookie per le statistiche e per mostrare annunci pubblicitari, che permettono al sito di rimanere gratuito. Puoi accettarli o rifiutarli.</p><div><a href="/it/cookies/">Scopri di più</a><button type="button" data-c="no">Rifiuta</button><button type="button" data-c="yes">Accetta</button></div></div>
+<script>(function(){var b=document.getElementById("cookieBar"),EU=/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Faroe|Azores))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||""),v=null;try{v=JSON.parse(localStorage.getItem("fatia:consent"))}catch(e){}
+if(!v&&!EU)b.hidden=false;b.onclick=function(e){var t=e.target.closest("[data-c]");if(!t)return;var c=t.getAttribute("data-c"),st=c==="yes"?"granted":"denied";try{localStorage.setItem("fatia:consent",JSON.stringify(c))}catch(_){}
+try{gtag("consent","update",{ad_storage:st,ad_user_data:st,ad_personalization:st,analytics_storage:st})}catch(_){}if(c==="no")(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;b.hidden=true}})();</script>
+</body>
+</html>

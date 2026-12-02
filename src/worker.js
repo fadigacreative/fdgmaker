@@ -96,7 +96,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/contact") return contact(req, env);
     /* blog: páginas estáticas em public/<idioma>/blog/ */
-    if (/^\/(pt-br|en)\/blog(\/|$)/.test(url.pathname)) {
+    if (/^\/(pt-br|zh-cn|zh-tw|en|es|de|fr|ja|it|ko|pl|ru|cs|nl|tr)\/blog(\/|$)/.test(url.pathname)) {
       if (!url.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(url.pathname)) return Response.redirect(B + url.pathname + "/" + url.search, 301);
       return env.ASSETS.fetch(req);
     }
