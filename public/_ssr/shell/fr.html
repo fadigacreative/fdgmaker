@@ -849,9 +849,12 @@ if(RT)LS.set("lang",LANG);
 let LOC="pt-BR",DEC=",";
 function setLocale(){const nl=navigator.language||"";LOC=nl.toLowerCase().startsWith(LANG)?nl:LANGS[LANG].loc;try{DEC=(1.5).toLocaleString(LOC).includes(",")?",":"."}catch(e){LOC=LANGS[LANG].loc;DEC="."}document.documentElement.lang=LOC}
 setLocale();
-const CURS=["BRL","USD","EUR","GBP","MXN","ARS","CLP","COP","PEN","CAD","AUD","JPY","CNY","INR"];
-let CUR=LS.get("cur",null);
-if(!CURS.includes(CUR)){const rg=((navigator.language||"").split("-")[1]||"").toUpperCase();CUR={BR:"BRL",US:"USD",GB:"GBP",MX:"MXN",AR:"ARS",CL:"CLP",CO:"COP",PE:"PEN",CA:"CAD",AU:"AUD",JP:"JPY",CN:"CNY",IN:"INR",PT:"EUR",ES:"EUR",FR:"EUR",DE:"EUR",IT:"EUR"}[rg]||(LANG==="pt"?"BRL":LANG==="es"?"EUR":"USD")}
+const CURS=["BRL","USD","EUR","GBP","CAD","AUD","CHF","MXN","ARS","CLP","COP","PEN","JPY","KRW","CNY","TWD","PLN","CZK","RUB","TRY","INR"];
+/* moeda padrão pelo idioma da página; a escolha manual fica guardada por idioma */
+const CUR_LANG={pt:"BRL",en:"USD",es:"EUR",de:"EUR",fr:"EUR",it:"EUR",nl:"EUR",pl:"PLN",cs:"CZK",ru:"RUB",tr:"TRY",ja:"JPY",ko:"KRW",zh:"CNY",zt:"TWD"};
+const CUR_REG={BR:"BRL",US:"USD",GB:"GBP",CA:"CAD",AU:"AUD",CH:"CHF",MX:"MXN",AR:"ARS",CL:"CLP",CO:"COP",PE:"PEN",IN:"INR",PT:"EUR",ES:"EUR",AT:"EUR",BE:"EUR",IE:"EUR"};
+let CUR=LS.get("cur_"+LANG,null);
+if(!CURS.includes(CUR)){const nl=navigator.language||"",rg=(nl.split("-")[1]||"").toUpperCase();CUR=(nl.toLowerCase().startsWith(LANG==="zt"?"zh":LANG)&&CUR_REG[rg])||CUR_LANG[LANG]||"USD"}
 const nf=(v,d=1)=>v.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 const brl=v=>{try{return v.toLocaleString(LOC,{style:"currency",currency:CUR})}catch(e){return CUR+" "+nf(v,2)}};
 const PATTERNS=["{0} itens","{0} ajustes","Resultados para “{0}”","{0} triângulos","{0} arquivos no download (até 100). A prévia mostra o texto do campo acima.","Baixar lote ({0})","Gerando {0} de {1}…","Usar custo da calculadora ({0})",
@@ -861,6 +864,7 @@ const MISS=new Set();
 function tr(s){
   if(LANG==="pt"||!s)return s;const d=DICT[LANG];if(!d)return s;const k=s.trim().replace(/\s+/g," ");if(!k)return s;let o=d[k];
   if(o==null)for(const p of PATTERNS){const m=p.re.exec(k);if(m&&d[p.k]!=null){o=d[p.k].replace(/\{(\d)\}/g,(_,i)=>tr(m[+i+1]));break}}
+  if(o==null&&(/\d,\d{3}(?!\d)/.test(k)||/[$€£¥￥₩₹₺₽]|zł|Kč/.test(k)))return s;
   if(o==null){if(/\d,\d/.test(k)&&!/[A-Za-zÀ-ú]{4,}/.test(k)){if(DEC===".")o=k.replace(/(\d),(\d)/g,"$1.$2");else return s}else{if(/[A-Za-zÀ-ú]{3,}/.test(k))MISS.add(k);return s}}
   return s.match(/^\s*/)[0]+o+s.match(/\s*$/)[0];
 }
@@ -3357,8 +3361,20 @@ $("#vFit").onclick=()=>V&&V.fit();$("#vTop").onclick=()=>V&&V.fit("top");$("#vSi
 /* ================= CUSTOS ================= */
 const COST_FIELDS=[["Peça"],["peso","Peso da peça (g)",20,.1],["tempo","Tempo de impressão (h)",1.5,.05],["Material e energia"],["fil","Filamento (por kg)",110,1],["watt","Consumo médio (W)",120,5],["kwh","Energia (por kWh)",.92,.01],
  ["Máquina"],["maq","Preço da impressora",5500,50],["vida","Vida útil (h)",5000,100],["falha","Taxa de falhas (%)",8,1],["Trabalho e venda"],["min","Mão de obra (min)",10,1],["hora","Valor da sua hora",30,1],["emb","Embalagem",1.5,.1],["margem","Margem (%)",120,5]];
-const HARD=["USD","EUR","GBP","CAD","AUD"].includes(CUR);
-let cost=Object.assign(Object.fromEntries(COST_FIELDS.filter(f=>f.length>1).map(f=>[f[0],f[2]])),LS.get("cost",HARD?{fil:22,kwh:.18,maq:900,hora:15,emb:.5}:{}));
+const CUR_DEF={BRL:[{},{}],
+  USD:[{fil:22,kwh:.18,maq:900,hora:15,emb:.5},{preco:12,prod:2.5,fixa:.5}],EUR:[{fil:22,kwh:.3,maq:900,hora:15,emb:.5},{preco:12,prod:2.5,fixa:.5}],
+  GBP:[{fil:20,kwh:.25,maq:800,hora:13,emb:.4},{preco:10,prod:2,fixa:.4}],CAD:[{fil:30,kwh:.15,maq:1200,hora:20,emb:.7},{preco:16,prod:3.5,fixa:.7}],
+  AUD:[{fil:32,kwh:.32,maq:1300,hora:22,emb:.8},{preco:18,prod:4,fixa:.8}],CHF:[{fil:25,kwh:.3,maq:850,hora:25,emb:.6},{preco:14,prod:3,fixa:.5}],
+  MXN:[{fil:400,kwh:2.5,maq:16000,hora:120,emb:8},{preco:220,prod:45,fixa:10}],ARS:[{fil:25000,kwh:150,maq:1000000,hora:6000,emb:500},{preco:15000,prod:3000,fixa:500}],
+  CLP:[{fil:18000,kwh:180,maq:800000,hora:6000,emb:400},{preco:10000,prod:2200,fixa:300}],COP:[{fil:90000,kwh:900,maq:3500000,hora:20000,emb:2000},{preco:45000,prod:9000,fixa:1500}],
+  PEN:[{fil:80,kwh:.8,maq:3300,hora:25,emb:2},{preco:45,prod:9,fixa:2}],JPY:[{fil:3000,kwh:31,maq:120000,hora:1500,emb:80},{preco:1800,prod:400,fixa:0}],
+  KRW:[{fil:25000,kwh:200,maq:1200000,hora:15000,emb:500},{preco:15000,prod:3500,fixa:0}],CNY:[{fil:80,kwh:.6,maq:6000,hora:50,emb:2},{preco:59,prod:12,fixa:0}],
+  TWD:[{fil:600,kwh:3,maq:25000,hora:250,emb:10},{preco:390,prod:80,fixa:10}],PLN:[{fil:90,kwh:1,maq:3800,hora:40,emb:2},{preco:49,prod:10,fixa:1}],
+  CZK:[{fil:500,kwh:6,maq:20000,hora:250,emb:10},{preco:290,prod:60,fixa:5}],RUB:[{fil:1800,kwh:6,maq:80000,hora:600,emb:30},{preco:990,prod:200,fixa:30}],
+  TRY:[{fil:700,kwh:3,maq:35000,hora:300,emb:15},{preco:450,prod:90,fixa:10}],INR:[{fil:1500,kwh:8,maq:60000,hora:300,emb:20},{preco:800,prod:150,fixa:20}]};
+/* valores das calculadoras guardados por moeda, para não misturar reais com ienes */
+const calcDef=(F,i)=>Object.assign(Object.fromEntries(F.filter(f=>f.length>1).map(f=>[f[0],f[2]])),(CUR_DEF[CUR]||CUR_DEF.USD)[i]);
+let cost=Object.assign(calcDef(COST_FIELDS,0),LS.get("cost_"+CUR,{}));
 function estimate(st,cfg){cfg=cfg||cost;const cm3=st.vol/1000,minD=Math.max(1,Math.min(st.sx,st.sy,st.sz));const shell=Math.min(1,(.84*2)/minD*2.2);const fill=shell+(1-shell)*.18;
   const grams=cm3*1.24*Math.min(1,fill),hours=Math.max(.1,grams/14+.12);return {grams,hours}}
 function costOf(c){const fil=c.peso/1000*c.fil,en=c.tempo*c.watt/1000*c.kwh,dep=c.tempo*(c.maq/Math.max(1,c.vida)),base=fil+en+dep,fail=base*c.falha/100,lab=c.min/60*c.hora,prod=base+fail+lab+c.emb;return {fil,en,dep,fail,lab,emb:c.emb,prod,price:prod*(1+c.margem/100)}}
@@ -3371,19 +3387,20 @@ function fieldsHTML(defs,vals,prefix){return defs.map(f=>f.length===1?`<div clas
 function renderCost(){
   if(costFromModel){cost.peso=costFromModel.peso;cost.tempo=costFromModel.tempo;costFromModel=null}
   $("#costFields").innerHTML=fieldsHTML(COST_FIELDS,cost,"c-");
-  $("#costFields").oninput=e=>{const k=e.target.id.slice(2);cost[k]=+e.target.value||0;LS.set("cost",cost);updCost()};updCost()}
+  $("#costFields").oninput=e=>{const k=e.target.id.slice(2);cost[k]=+e.target.value||0;LS.set("cost_"+CUR,cost);updCost()};updCost()}
 function updCost(){const c=costOf(cost);const rows=[["Filamento",c.fil,"var(--accent)"],["Energia",c.en,"var(--warn)"],["Desgaste da impressora",c.dep,"var(--part2)"],["Falhas",c.fail,"var(--muted)"],["Mão de obra",c.lab,"var(--ok)"],["Embalagem",c.emb,"var(--grid)"]];
   $("#costOut").innerHTML=rows.map(r=>`<div><span>${r[0]}</span><span>${brl(r[1])}</span></div>`).join("")+`<div><span><b>Custo de produção</b></span><span><b>${brl(c.prod)}</b></span></div>`;
   $("#costBar").innerHTML=rows.map(r=>`<i style="width:${c.prod?r[1]/c.prod*100:0}%;background:${r[2]}"></i>`).join("");
   $("#costLegend").innerHTML=rows.map(r=>`<span><i style="background:${r[2]}"></i>${r[0]}</span>`).join("");
-  $("#costPrice").textContent=brl(c.price);LS.set("lastProd",c.prod)}
+  $("#costPrice").textContent=brl(c.price);LS.set("lastProd_"+CUR,c.prod)}
 
 const PROFIT_FIELDS=[["Venda"],["preco","Preço de venda",39.9,.1],["prod","Custo de produção",8,.1],["Taxas da plataforma"],["com","Comissão (%)",20,.5],["fixa","Tarifa por venda",4,.1],["frete","Frete pago por você",0,.1],["Outros"],["imp","Imposto (%)",6,.5],["ads","Anúncio pago (%)",0,.5],["alvo","Margem desejada (%)",30,1]];
-let profit=Object.assign(Object.fromEntries(PROFIT_FIELDS.filter(f=>f.length>1).map(f=>[f[0],f[2]])),LS.get("profit",HARD?{preco:12,prod:2.5,fixa:.5}:{}));
-function renderProfit(){const lp=LS.get("lastProd",null);if(lp!=null&&!LS.get("profit",null))profit.prod=+lp.toFixed(2);
+let profit=Object.assign(calcDef(PROFIT_FIELDS,1),LS.get("profit_"+CUR,{}));
+function loadCalc(){cost=Object.assign(calcDef(COST_FIELDS,0),LS.get("cost_"+CUR,{}));profit=Object.assign(calcDef(PROFIT_FIELDS,1),LS.get("profit_"+CUR,{}))}
+function renderProfit(){const lp=LS.get("lastProd_"+CUR,null);if(lp!=null&&!LS.get("profit_"+CUR,null))profit.prod=+lp.toFixed(2);
   $("#profitFields").innerHTML=fieldsHTML(PROFIT_FIELDS,profit,"l-")+(lp!=null?`<div style="grid-column:1/-1"><button class="btn sm" type="button" id="useProd">Usar custo da calculadora (${brl(lp)})</button></div>`:"");
-  $("#profitFields").oninput=e=>{const k=e.target.id.slice(2);profit[k]=+e.target.value||0;LS.set("profit",profit);updProfit()};
-  const u=$("#useProd");if(u)u.onclick=()=>{profit.prod=+lp.toFixed(2);LS.set("profit",profit);renderProfit()};updProfit()}
+  $("#profitFields").oninput=e=>{const k=e.target.id.slice(2);profit[k]=+e.target.value||0;LS.set("profit_"+CUR,profit);updProfit()};
+  const u=$("#useProd");if(u)u.onclick=()=>{profit.prod=+lp.toFixed(2);LS.set("profit_"+CUR,profit);renderProfit()};updProfit()}
 function updProfit(){const p=profit,pct=(p.com+p.imp+p.ads)/100,taxas=p.preco*pct+p.fixa+p.frete,rec=p.preco-taxas,luc=rec-p.prod,mg=p.preco?luc/p.preco*100:0;
   const need=(p.prod+p.fixa+p.frete)/Math.max(.01,1-pct-p.alvo/100);
   $("#profitOut").innerHTML=`<div><span>Comissão</span><span>− ${brl(p.preco*p.com/100)}</span></div><div><span>Tarifa por venda</span><span>− ${brl(p.fixa)}</span></div><div><span>Frete</span><span>− ${brl(p.frete)}</span></div><div><span>Imposto</span><span>− ${brl(p.preco*p.imp/100)}</span></div><div><span>Anúncio</span><span>− ${brl(p.preco*p.ads/100)}</span></div><div><span>Você recebe</span><span>${brl(rec)}</span></div><div><span>Custo de produção</span><span>− ${brl(p.prod)}</span></div><div><span>Margem sobre a venda</span><span>${nf(mg)}%</span></div>`;
@@ -3593,7 +3610,7 @@ langSel.onchange=()=>{const nv=langSel.value;LS.set("lang",nv);
   if(nv!=="pt"&&!DICT[nv]){location.reload();return}
   LANG=nv;setLocale();trNode(document.body);route()};
 document.querySelectorAll(".curSel").forEach(sel=>{sel.innerHTML=CURS.map(c=>`<option>${c}</option>`).join("");sel.value=CUR;
-  sel.onchange=()=>{CUR=sel.value;LS.set("cur",CUR);document.querySelectorAll(".curSel").forEach(x=>x.value=CUR);route()}});
+  sel.onchange=()=>{CUR=sel.value;LS.set("cur_"+LANG,CUR);loadCalc();document.querySelectorAll(".curSel").forEach(x=>x.value=CUR);route()}});
 
 /* ================= APOIAR ================= */
 /* Cole aqui os links de pagamento do dono do site. Só aparece na página o que estiver preenchido. */
